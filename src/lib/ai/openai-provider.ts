@@ -56,11 +56,13 @@ export class OpenAIVisualizationProvider implements VisualizationProvider {
       editImages.push(await toFile(swatchBuffer, 'material-swatch.webp', { type: swatchMime }));
     }
 
+    const supportsInputFidelity = /^gpt-image-1(\.|$|-)/.test(model);
+
     const response = await this.client.images.edit({
       model,
       image: editImages.length === 1 ? kitchenFile : editImages,
       prompt,
-      input_fidelity: inputFidelity,
+      ...(supportsInputFidelity ? { input_fidelity: inputFidelity } : {}),
       quality,
       size,
       output_format: 'jpeg',

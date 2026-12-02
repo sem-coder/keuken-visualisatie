@@ -12,6 +12,14 @@ export function getPublicVisualizationError(error: unknown): {
     };
   }
 
+  if (/does not exist|model.*not found|invalid.*model/i.test(raw)) {
+    return {
+      message:
+        'Het AI-beeldmodel is verouderd of onbekend. De beheerder moet OPENAI_IMAGE_MODEL bijwerken (bijv. gpt-image-2.6-sunburst).',
+      status: 503,
+    };
+  }
+
   if (/\b429\b/.test(raw)) {
     return {
       message: 'Te veel verzoeken tegelijk. Wacht even en probeer het opnieuw.',

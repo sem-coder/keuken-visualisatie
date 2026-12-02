@@ -7,7 +7,8 @@ export const config = {
   showFreeSamples: process.env.NEXT_PUBLIC_SHOW_FREE_SAMPLES === 'true',
   parentOrigin: process.env.NEXT_PUBLIC_PARENT_ORIGIN ?? '*',
   parentWebsiteUrl: process.env.NEXT_PUBLIC_PARENT_WEBSITE_URL ?? '',
-  openAiModel: process.env.OPENAI_IMAGE_MODEL ?? 'gpt-image-1.5',
+  /** gpt-image-1.5 is retired (Dec 2026); use gpt-image-2.6-sunburst for kitchen edits */
+  openAiModel: process.env.OPENAI_IMAGE_MODEL ?? 'gpt-image-2.6-sunburst',
   openAiImageQuality: (process.env.OPENAI_IMAGE_QUALITY ?? 'medium') as
     | 'low'
     | 'medium'

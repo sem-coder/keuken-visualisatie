@@ -1,6 +1,6 @@
 import type { VisualizationAnalyticsEvent } from '@/lib/analytics/types';
 
-/** Default USD token rates for gpt-image-1.5 (override via env). See .env.example. */
+/** Default USD token rates for GPT image models (override via env). */
 const DEFAULT_INPUT_COST_PER_1M = 5;
 const DEFAULT_OUTPUT_COST_PER_1M = 40;
 const DEFAULT_FLAT_MOCK_COST = 0;
